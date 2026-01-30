@@ -1,0 +1,61 @@
+def add(n1,n2):
+    return n1+n2
+
+def sub(n1,n2):
+    return n1-n2
+
+def mul(n1,n2):
+    return n1*n2
+
+def div(n1,n2):
+    if n2==0:
+        print("indivisible")
+    else:
+        return n1/n2
+
+operations = {"+":add,
+              "-":sub,
+              "*":mul,
+              "/":div}
+
+def calculator():
+    while True:
+        try:
+            num1 = float(input("enter 1st no.: "))
+        except ValueError:
+            print("invalid")
+            break
+
+        while True:
+            for abcd in operations:
+                print(abcd)
+            ops = input("select an operation: ")
+            if ops not in operations:
+                print("invalid operation")
+                break
+
+            try:
+                num2 = float(input("enter 2nd no.: "))
+            except ValueError:
+                print("invalid")
+                continue
+
+            answer = operations[ops](num1,num2)
+
+            print(f"{num1} {ops} {num2} = {answer}")
+            while True:
+                choose = input("press y to continue or no to discard the operation: ")
+                if choose == "y":
+                    num1 = answer
+                    break
+                else:
+                    print("thankyou")
+                    return
+
+
+while True:
+    calculator()
+    restart = input("want to restart? y or n: ")
+    if restart != "y":
+        print("goodbye")
+        exit()
